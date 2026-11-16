@@ -11,7 +11,7 @@ require (
 	github.com/donovanhide/eventsource v0.0.0-20210830082556-c59027999da0
 	github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4
 	github.com/gokrazy/internal v0.0.0-20260625065634-6994f9152c44
-	github.com/gokrazy/updater v0.0.0-20260620140544-0a84d8ab3878
+	github.com/gokrazy/updater v0.0.0-20261116075426-e284d6734437
 	github.com/google/renameio/v2 v2.0.2
 	github.com/klauspost/compress v1.19.0
 	github.com/mattn/go-isatty v0.0.22
