@@ -410,6 +410,9 @@ func (p *Pack) writeBoot(f io.Writer, mbrfilename string) error {
 	if err := fw.Flush(); err != nil {
 		return err
 	}
+	if size := int64(fw.TotalSectors) * 512; size > 100*MB {
+		return fmt.Errorf("boot file system too large: %d bytes exceeds the 100 MB boot partition", size)
+	}
 	if err := bufw.Flush(); err != nil {
 		return err
 	}
