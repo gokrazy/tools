@@ -57,7 +57,7 @@ func Run(t *testing.T, qemuArgs []string) *vmtest.Qemu {
 		// router7 kernel config does not support.
 		// TODO: update kernel config and switch to Disks:
 		"-boot", "order=d",
-		"-drive", "file="+diskImage+",format=raw",
+		"-drive", "file="+diskImage+",format=raw,if=virtio",
 	)
 
 	// Do not use hardware acceleration on GitHub Actions,
