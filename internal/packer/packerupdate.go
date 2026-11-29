@@ -121,7 +121,7 @@ func (pack *Pack) logicUpdate(ctx context.Context, isDev bool, bootSize int64, r
 	}
 
 	updateBaseUrl.Path = "/"
-	log.Printf("Updating %s", updateBaseUrl.String())
+	log.Printf("Updating %s", updateBaseUrl.Redacted())
 
 	progctx, canc := context.WithCancel(context.Background())
 	defer canc()
