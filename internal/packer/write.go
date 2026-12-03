@@ -172,6 +172,8 @@ var (
 	}
 	kernelGlobs = []string{
 		"boot.scr", // u-boot script file
+		"boot.sd",  // u-boot image for Cvitek/Sophgo SoCs
+		"fip.bin",  // BL2+U-Boot FIP for Cvitek/Sophgo SoCs
 		"vmlinuz",
 		"*.dtb",
 		"overlays/*.dtbo",
@@ -252,12 +254,27 @@ func (p *Pack) writeBoot(f io.Writer, mbrfilename string) error {
 	log.Printf("Kernel directory: %s", kernelDir)
 
 	bufw := bufio.NewWriter(f)
+
+	// Skip vmlinuz for the Milk-V Duo: the kernel is already embedded in the
+	// FIT image (boot.sd), so the standalone 27MB kernel file is redundant.
+	var kernelGlobsFiltered []string
+	if p.Cfg.DeviceType == "milkv_duo" {
+		for _, g := range kernelGlobs {
+			if g == "vmlinuz" {
+				continue
+			}
+			kernelGlobsFiltered = append(kernelGlobsFiltered, g)
+		}
+	} else {
+		kernelGlobsFiltered = kernelGlobs
+	}
+
 	fw, err := fat.NewWriter(bufw)
 	if err != nil {
 		return err
 	}
 
-	err = p.copyGlobsToBoot(fw, kernelDir, kernelGlobs)
+	err = p.copyGlobsToBoot(fw, kernelDir, kernelGlobsFiltered)
 	if err != nil {
 		return err
 	}
@@ -772,7 +789,10 @@ func (p *Pack) writeMBR(firstPartitionOffsetSectors int64, f io.ReadSeeker, fw i
 	}
 	vmlinuzOffset, _, err := rd.Extents("/vmlinuz")
 	if err != nil {
-		return err
+		// vmlinuz not on the boot partition (e.g. Milk-V Duo which
+		// uses boot.sd FIT image instead). Skip MBR patching.
+		log.Printf("vmlinuz not found on boot partition, skipping MBR patching")
+		return nil
 	}
 	cmdlineOffset, _, err := rd.Extents("/cmdline.txt")
 	if err != nil {
