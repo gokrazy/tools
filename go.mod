@@ -10,7 +10,7 @@ require (
 	github.com/anatol/vmtest v0.0.0-20260509163454-0d3e5bd9399c
 	github.com/donovanhide/eventsource v0.0.0-20210830082556-c59027999da0
 	github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4
-	github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a
+	github.com/gokrazy/internal v0.0.0-20261203081837-6d7b83caefe0
 	github.com/gokrazy/updater v0.0.0-20261116075426-e284d6734437
 	github.com/google/renameio/v2 v2.0.2
 	github.com/klauspost/compress v1.19.0
