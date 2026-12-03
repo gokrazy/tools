@@ -165,6 +165,10 @@ func (r *newImplConfig) run(ctx context.Context, args []string, stdout, stderr i
 		PackageConfig: packageConfig,
 		SerialConsole: "disabled",
 	}
+	// Explicitly save the (current) default kernel to the config,
+	// so that existing devices don’t switch kernel (and risk breaking)
+	// when the default kernel for new configs changes.
+	cfg.KernelPackage = new(cfg.KernelPackageOrDefault())
 	b, err := cfg.FormatForFile()
 	if err != nil {
 		return err
