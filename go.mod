@@ -13,7 +13,7 @@ require (
 	github.com/gokrazy/internal v0.0.0-20261203081837-6d7b83caefe0
 	github.com/gokrazy/updater v0.0.0-20261116075426-e284d6734437
 	github.com/google/renameio/v2 v2.0.2
-	github.com/klauspost/compress v1.19.0
+	github.com/klauspost/compress v1.20.2
 	github.com/mattn/go-isatty v0.0.22
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
